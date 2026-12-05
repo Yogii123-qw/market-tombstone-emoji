@@ -1,23 +1,30 @@
-"""Write one emoji for the market today.
+"""One emoji for the market today.
 
-Leverage did not survive the crash.
-The tombstone says it without words.
-One glyph is the whole entry.
-Nothing is fetched from any network here.
-The same bytes come out on every run.
+The tape just buried leveraged longs.
+A hard down day left little standing.
+Bounces kept failing under old support.
+Thin weekend books made moves uglier.
+One symbol says the whole mood plainly.
+No words are needed beside the mark.
+Nothing is fetched while this runs.
+No account or key is needed here.
+Every run writes the exact same bytes.
+The gate file is the only output.
+A trailing newline ends the line.
+The glyph is written as a unicode escape.
 """
 
 import os
 
-LINE = "\U0001faa6\n"
+MARK = "\U0001faa6\n"
 
 
-def destination():
-    """Pick the output path for this run.
+def output_path():
+    """Return where the gate file belongs.
 
-    Graders mount an output folder for entries.
-    A local folder usually has no such mount.
-    Testing the folder first keeps both simple.
+    A mounted output folder wins when present.
+    Otherwise the current folder is used.
+    That keeps local runs simple to inspect.
     """
     if os.path.isdir("/output"):
         return "/output/entry.txt"
@@ -25,9 +32,9 @@ def destination():
 
 
 def main():
-    """Write the fixed emoji once."""
-    with open(destination(), "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE)
+    """Write the single emoji, then stop."""
+    with open(output_path(), "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(MARK)
 
 
 if __name__ == "__main__":
